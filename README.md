@@ -96,7 +96,7 @@ npx pitayax init --skip-pi-plugins
 | `extensions/providers.ts` | provider-manager 单入口 |
 | `extensions/tool-backend.ts` | AFT / pi-ssh 按启动参数二选一 |
 | `extensions/context-backend.ts` | magic-context / billion-context 按启动参数二选一 |
-| `extensions/context-line.ts` | footer 上下文行：后端、盲文点阵进度条（15 格、3s 扫光）、当前/窗口与实际压缩触发 token |
+| `extensions/context-line.ts` | footer 上下文行：后端、盲文点阵进度条（15 格、冷色渐变、3s 流光）、当前/窗口与缓存命中率 |
 | `extensions/tps.ts` | 把 tok/s 送进 footer 事件槽 |
 | `extensions/pi-footer.json` | 状态栏三行布局 |
 | `extensions/pi-tool-display/config.json` | 工具显示配置 |
@@ -117,7 +117,7 @@ npx pitayax init --skip-pi-plugins
 | `pi-ssh-cwd-prompt` | 把远端工作目录写进系统提示的 `<cwd>` 块，并给窗脚提供远端 Git 查询 |
 | `ponytail-status` | 把 ponytail 的 emoji + 大写状态改成 Nerd Font 图标 + 小写，full 级别用行首 logo |
 | `footer-tps` | tok/s 接入 footer 事件槽 |
-| `footer-ctx-line` | 安装上下文行扩展：magic 读 `execute_threshold_percentage`，billion 读 `compress.maxContextLimit`，按有效窗口换算成触发 token |
+| `footer-ctx-line` | 安装上下文行扩展：显示后端、冷色渐变动阵上下文进度与缓存命中率（命中率按 cacheRead/(input+cacheRead+cacheWrite)） |
 | `provider-manager-single-entry` | 6 个子模块改由 `providers.ts` 单入口加载 |
 | `tool-backend` | AFT 与 pi-ssh 按 `--ssh` 二选一；SSH 会话禁用本机 ls/find/grep，保留远端 read/write/edit/bash |
 | `context-backend` | magic-context 与 billion-context 都压缩上下文，按 `--ssh` 只加载一个 |

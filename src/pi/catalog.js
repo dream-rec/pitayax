@@ -99,7 +99,7 @@ export const PI_PLUGIN_CATALOG = [
   {
     id: 'ponytail',
     name: '@dietrichgebert/ponytail',
-    spec: 'npm:@dietrichgebert/ponytail@5.3.2',
+    spec: 'npm:@dietrichgebert/ponytail@5.4.0',
     label: '@dietrichgebert/ponytail (最小改动模式)',
     description: '自带 ponytail 系列 skill，要求用最小改动解决问题并按级别约束输出。',
     default: true,

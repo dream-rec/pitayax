@@ -10,7 +10,7 @@
         "enabled": true,
         "options": {
           "raw": false,
-          "icon": " ",
+          "icon": " ",
           "fg": "gradient",
           "bg": "default",
           "bold": false
@@ -23,9 +23,9 @@
         "options": {
           "raw": false,
           "hideWhenEmpty": true,
-          "icon": "󰧑 ",
+          "icon": " ",
           "text": "",
-          "fg": "cyan",
+          "fg": "red",
           "bg": "default",
           "bold": false
         }

@@ -132,7 +132,7 @@
           "hideWhenEmpty": false,
           "icon": "󱐋 ",
           "text": "",
-          "fg": "pi:borderAccent",
+          "fg": "ansi256:208",
           "bg": "default",
           "bold": false,
           "widgetId": "tps"

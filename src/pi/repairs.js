@@ -83,6 +83,7 @@ const TOOL_DISPLAY_SSH_BLOCK =
 const PONYTAIL_STATUS_MARK = '// ponytail: nerd font icons';
 // 已打过旧字形补丁的文件也带标记，所以校验靠新版块独有的 full 级别字形（0.8.9 曾把它错放到行首）。
 const PONYTAIL_STATUS_SIGNATURE = 'const levelIcons = { lite: "\\u{f06d3}", full: "\\ue26d"';
+const PONYTAIL_STATUS_LABEL_SIGNATURE = 'theme.fg("thinkingXhigh", "ponytail: ")';
 const PONYTAIL_STATUS_PATTERN =
   /([ \t]*)const levelIcons = \{ lite: "🌿", full: "⚡", ultra: "🔥" \};\r?\n\s*const icon = levelIcons\[currentMode\] \|\| "";\r?\n\s*const label = currentMode\.toUpperCase\(\);\r?\n\s*const indicator = isActive \? theme\.fg\("accent", "●"\) : theme\.fg\("dim", "○"\);\r?\n\s*c\.ui\.setStatus\("ponytail", indicator \+ " 🐴 " \+ theme\.fg\("muted", "ponytail: "\) \+ theme\.fg\("text", icon \+ " " \+ label\)\);/;
 const PONYTAIL_OLD_BLOCK_PATTERN =
@@ -96,7 +97,7 @@ function ponytailStatusBlock(eol, indent) {
     `${indent}const icon = levelIcons[currentMode] || "";`,
     `${indent}const color = levelColors[currentMode] || "text";`,
     `${indent}const indicator = isActive ? theme.fg("accent", "●") : theme.fg("dim", "○");`,
-    `${indent}c.ui.setStatus("ponytail", theme.fg("thinkingXhigh", "\\uef51") + " " + theme.fg("muted", "ponytail: ") + theme.fg(color, icon + " " + currentMode) + " " + indicator);`
+    `${indent}c.ui.setStatus("ponytail", theme.fg("thinkingXhigh", "\\uef51") + " " + theme.fg("thinkingXhigh", "ponytail: ") + theme.fg(color, icon + " " + currentMode) + " " + indicator);`
   ].join(eol);
 }
 
@@ -538,7 +539,7 @@ export const REPAIRS = {
       const source = await readTextIfExists(file);
       return {
         name: 'Pi ponytail status style',
-        ok: Boolean(source?.includes(PONYTAIL_STATUS_MARK) && source.includes(PONYTAIL_STATUS_SIGNATURE)),
+        ok: Boolean(source?.includes(PONYTAIL_STATUS_MARK) && source.includes(PONYTAIL_STATUS_SIGNATURE) && source.includes(PONYTAIL_STATUS_LABEL_SIGNATURE)),
         hint: `ponytail still renders the upstream emoji/uppercase status, or keeps the retired full-level icon. Run pitaya update to repair ${file}`
       };
     }

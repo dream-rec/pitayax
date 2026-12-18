@@ -30,6 +30,8 @@ const MAGIC_COLOR: Rgb = [166, 227, 161];
 const BILLION_COLOR: Rgb = [249, 226, 175];
 const TEXT: Rgb = [192, 202, 245];
 const MUTED: Rgb = [110, 118, 150];
+// 窗口分母用独立的紫粉色，避免和第三行 git sha 的暗灰色重色。
+const WINDOW_COLOR: Rgb = [200, 150, 170];
 const SEP: Rgb = [200, 200, 210];
 // cache 用未占用的紫罗兰色，避免和进度条渐变色及第三行重色。
 const CACHE_COLOR: Rgb = [198, 160, 246];
@@ -119,8 +121,8 @@ function formatLine({
   const sep = `${fg(SEP)} | ${RESET}`;
   const usage =
     tokens === undefined
-      ? `${fg(MUTED)}--/${formatTokens(window)}${RESET}`
-      : `${fg(TEXT)}${formatTokens(tokens)}${fg(MUTED)}/${formatTokens(window)} ` +
+      ? `${fg(MUTED)}--${fg(WINDOW_COLOR)}/${formatTokens(window)}${RESET}`
+      : `${fg(TEXT)}${formatTokens(tokens)}${fg(WINDOW_COLOR)}/${formatTokens(window)} ` +
         `${fg(rampColor(percent / 100))}${Math.round(percent)}%${RESET}`;
   const hitRate = cacheHitRate === undefined ? "--" : `${cacheHitRate.toFixed(1)}%`;
   const stats = `${fg(CACHE_COLOR)}${CACHE_ICON} ${hitRate}${RESET}`;

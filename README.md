@@ -34,7 +34,7 @@ npm install -g pitayax
 CI、管道等非交互环境改用：
 
 ```bash
-npx pitayax init --pi-plugins footer,aft,ssh
+npx pitayax init --pi-plugins footer,ssh
 npx pitayax init --skip-pi-plugins
 ```
 
@@ -56,10 +56,10 @@ npx pitayax init --skip-pi-plugins
 
 | 启动方式 | 上下文 | 工具 |
 | --- | --- | --- |
-| `pi` | magic-context | AFT |
+| `pi` | magic-context | Pi 原生工具 |
 | `pi --ssh user@host[:path]` | billion-context | pi-ssh：read/write/edit/bash 在远端；ls/find/grep 禁用，改用 bash |
 
-两套上下文压缩器互斥，由 `extensions/context-backend.ts` 按启动参数单点加载；工具后端同理由 `extensions/tool-backend.ts` 切换。
+两套上下文压缩器互斥，由 `extensions/context-backend.ts` 按启动参数单点加载；工具方面 `extensions/tool-backend.ts` 只在 `--ssh` 时加载 pi-ssh，本地会话直接用 Pi 原生工具。
 
 `billion-context` 钉在 `0.1.219`，安装时在 `~/.config/billion-context/billion-context.json` 写入 `autoUpdate=false`、`advisoryCheck=false`、`pi.subagents=false`：它的自更新和 critical 公告会绕过版本钉死，内置子代理工具也不在本工作流范围内。压缩间隔按 500K 窗口调大：补成 `maxContextLimit=85%`、`emergencyThresholdPercent=95%`、`nudgeGrowthTokens=300000`、`minPressureBenefitTokens=50000`、`messageTimestamps=true`，首次折叠约 340K；只在缺失时写入，手调值保留，换小窗口模型要按 provider 覆盖。
 
@@ -76,7 +76,6 @@ npx pitayax init --skip-pi-plugins
 | `@arcaneorion/pi-provider-manager` | `/providers` 面板、健康统计与轮询 |
 | `@cortexkit/pi-magic-context` | 本地会话的语义上下文检索 |
 | `billion-context` | `--ssh` 会话的本地代理上下文压缩（与 magic-context 互斥） |
-| `@cortexkit/aft-pi` | 本地代码工具后端：索引搜索、结构导航、诊断 |
 | `pi-ssh` | `--ssh` 时 read/write/edit/bash 在远端；ls/find/grep 禁用，改用 bash |
 | `pi-plugin-manager` | `/plugins` 插件管理面板 |
 | `pi-web-access` | 联网检索与网页正文提取 |
@@ -94,7 +93,7 @@ npx pitayax init --skip-pi-plugins
 | `settings.json` | 只补 `theme`、`defaultProjectTrust`、`defaultThinkingLevel`、`retry` 的缺省值 |
 | `APPEND_SYSTEM.md` | `<!-- PITAYA:START -->` / `<!-- PITAYA:END -->` 标记块内的个人开发偏好 |
 | `extensions/providers.ts` | provider-manager 单入口 |
-| `extensions/tool-backend.ts` | AFT / pi-ssh 按启动参数二选一 |
+| `extensions/tool-backend.ts` | `--ssh` 会话加载 pi-ssh，本地会话不加载任何后端 |
 | `extensions/context-backend.ts` | magic-context / billion-context 按启动参数二选一 |
 | `extensions/context-line.ts` | footer 上下文行：后端、盲文点阵进度条（15 格、冷色渐变、3s 流光）、当前/窗口与缓存命中率 |
 | `extensions/tps.ts` | 把 tok/s 送进 footer 事件槽 |
@@ -119,7 +118,7 @@ npx pitayax init --skip-pi-plugins
 | `footer-tps` | tok/s 接入 footer 事件槽 |
 | `footer-ctx-line` | 安装上下文行扩展：显示后端、冷色渐变动阵上下文进度与缓存命中率（命中率按 cacheRead/(input+cacheRead+cacheWrite)） |
 | `provider-manager-single-entry` | 6 个子模块改由 `providers.ts` 单入口加载 |
-| `tool-backend` | AFT 与 pi-ssh 按 `--ssh` 二选一；SSH 会话禁用本机 ls/find/grep，保留远端 read/write/edit/bash |
+| `tool-backend` | pi-ssh 仅在 `--ssh` 时由 shim 单点加载；SSH 会话禁用本机 ls/find/grep，保留远端 read/write/edit/bash |
 | `context-backend` | magic-context 与 billion-context 都压缩上下文，按 `--ssh` 只加载一个 |
 | `billion-context-config` | 关闭 bili 自更新、强制公告和内置子代理工具；缺失时补上少压缩档位 |
 | `tool-display-config` | pi-tool-display 显示配置 |
@@ -134,7 +133,7 @@ npx pitayax init --skip-pi-plugins
 
 - **版本冲突**：与钉死版本不一致时自动对齐。装完复核包内 `package.json`，仍不一致就先 `pi remove` 再装，报告记为 `aligned` 并写出 `旧版本 → 新版本`；`settings.json` 的 source 也会收紧成精确版本。
 - **清单外扩展**：已登记但不在 `src/pi/catalog.js` 里的包。交互式终端会列出名称和版本，让你选「卸载 / 保留」；非交互终端一律保留并在报告里注明。
-- **已退役扩展**：`pi-cometix-footer`、`pi-btw`、`pi-advisor-flow`、`@juicesharp/rpiv-advisor`、`pi-mcp-adapter`、`pi-nano-context` 直接卸载；`extensions/ssh-aft-compat.ts` 一并删除，它和 `tool-backend.ts` 会注册同一批工具；`.mcp.json` / `mcp-adapter.json` 里对应的退役 server 一并清掉，其它 MCP 条目不动。
+- **已退役扩展**：`pi-cometix-footer`、`pi-btw`、`pi-advisor-flow`、`@juicesharp/rpiv-advisor`、`pi-mcp-adapter`、`pi-nano-context`、`@cortexkit/aft-pi` 直接卸载；`extensions/ssh-aft-compat.ts` 一并删除，它是已被 `tool-backend.ts` 取代的旧 shim；`.mcp.json` / `mcp-adapter.json` 里对应的退役 server 一并清掉，其它 MCP 条目不动。
 - **billion-context 钉版**：doctor 校验 `autoUpdate=false`、`advisoryCheck=false`、`pi.subagents=false` 以及压缩档位的五个键是否齐全，任一被改回去都会报出来。
 
 ---

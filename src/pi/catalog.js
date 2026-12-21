@@ -13,7 +13,7 @@ export const PI_PLUGIN_CATALOG = [
     name: 'pi-tool-display',
     spec: 'npm:pi-tool-display@0.5.0',
     label: 'pi-tool-display (辅助显示层)',
-    description: '渲染 find/ls、用户消息框和 thinking 标签；read/write/edit/grep/bash 交给 AFT。',
+    description: '渲染 find/ls、用户消息框和 thinking 标签。',
     default: true,
     repairs: ['tool-display-config', 'tool-display-ssh']
   },
@@ -38,10 +38,10 @@ export const PI_PLUGIN_CATALOG = [
   {
     id: 'magic-context',
     name: '@cortexkit/pi-magic-context',
-    spec: 'npm:@cortexkit/pi-magic-context@0.49.123',
+    spec: 'npm:@cortexkit/pi-magic-context@0.49.153',
     label: '@cortexkit/pi-magic-context (语义上下文检索)',
     description: '本地 embedding 检索上下文；Intel Mac 走上游自带的 onnxruntime-web WASM 回退。',
-    setup: 'npm:@cortexkit/magic-context@0.49.123',
+    setup: 'npm:@cortexkit/magic-context@0.49.153',
     default: true,
     repairs: ['retired-onnx-override', 'magic-context-setup']
   },
@@ -55,20 +55,11 @@ export const PI_PLUGIN_CATALOG = [
     repairs: ['context-backend', 'billion-context-config']
   },
   {
-    id: 'aft',
-    name: '@cortexkit/aft-pi',
-    spec: 'npm:@cortexkit/aft-pi@0.58.0',
-    label: '@cortexkit/aft-pi (代码工具后端)',
-    description: '接管 read/write/edit/grep/bash，并提供索引搜索、结构导航、诊断和安全恢复。与 pi-ssh 由 tool-backend 单点加载。',
-    default: true,
-    repairs: ['tool-backend']
-  },
-  {
     id: 'ssh',
     name: 'pi-ssh',
     spec: 'npm:pi-ssh@0.4.0',
     label: 'pi-ssh (SSH 远程工具)',
-    description: '带 --ssh 启动时 read/write/edit/bash 走远端；ls/find/grep 被禁用，列目录与搜索统一用 bash。本地会话仍走 AFT。',
+    description: '带 --ssh 启动时 read/write/edit/bash 走远端；ls/find/grep 被禁用，列目录与搜索统一用 bash。本地会话使用 Pi 原生工具。',
     default: true,
     repairs: ['tool-backend', 'pi-ssh-cwd-prompt']
   },
@@ -83,7 +74,7 @@ export const PI_PLUGIN_CATALOG = [
   {
     id: 'web-access',
     name: 'pi-web-access',
-    spec: 'npm:pi-web-access@0.33.0',
+    spec: 'npm:pi-web-access@0.49.0',
     label: 'pi-web-access (联网检索与抓取)',
     description: '提供 web_search / fetch_content 等工具，支持多家搜索后端与网页正文提取。',
     default: true
@@ -108,10 +99,9 @@ export const PI_PLUGIN_CATALOG = [
 ];
 
 // 已退役扩展在 init/update 时卸载，doctor 会报告残留。
-export const PI_RETIRED_PACKAGES = ['pi-cometix-footer', 'pi-btw', 'pi-advisor-flow', '@juicesharp/rpiv-advisor', 'pi-mcp-adapter', 'pi-nano-context'];
+export const PI_RETIRED_PACKAGES = ['pi-cometix-footer', 'pi-btw', 'pi-advisor-flow', '@juicesharp/rpiv-advisor', 'pi-mcp-adapter', 'pi-nano-context', '@cortexkit/aft-pi'];
 
-// 旧安装器直接写在 extensions/ 下的 shim。pi 会加载该目录里的每个文件，
-// ssh-aft-compat.ts 与 tool-backend.ts 注册同一批工具，必须删掉。
+// 旧安装器直接写在 extensions/ 下的 shim，已被 tool-backend.ts 取代，必须删掉。
 export const PI_RETIRED_EXTENSION_FILES = ['ssh-aft-compat.ts', 'remote-tools.ts'];
 
 export function defaultPiPluginIds() {

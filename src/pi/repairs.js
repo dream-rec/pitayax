@@ -11,7 +11,7 @@ import { piExtensionsDir, piNpmDir, piPackageDir, piSettingsPath } from './paths
 import { runCommand } from '../lib/runtime.js';
 
 const PROVIDER_MANAGER = '@arcaneorion/pi-provider-manager';
-const TOOL_BACKENDS = ['@cortexkit/aft-pi', 'pi-ssh'];
+const TOOL_BACKENDS = ['pi-ssh'];
 const CONTEXT_BACKENDS = ['@cortexkit/pi-magic-context', 'billion-context'];
 
 // 旧版本为 Intel Mac 写过 @huggingface/transformers.onnxruntime-node=1.21.0。
@@ -284,11 +284,10 @@ export const REPAIRS = {
     }
   },
 
-  // AFT 与 pi-ssh 都注册 read/write/edit/bash，pi 只保留先注册的那个。两者同时加载
-  // 会报冲突，pi-ssh 的远程实现也永远拿不到这四个工具。tool-backend.ts 按启动参数
-  // 单点加载其中一个，两个包的 settings 条目则关掉自身扫描。
+  // pi-ssh 注册 read/write/edit/bash，本地会话要用 Pi 原生工具，只在 --ssh 时由
+  // tool-backend.ts 单点加载；包的 settings 条目则关掉自身扫描，避免本地会话也被接管。
   'tool-backend': {
-    label: 'AFT / pi-ssh 工具后端切换',
+    label: 'pi-ssh 工具后端切换',
     phase: 'files',
     async apply({ agentDir, packageRoot }) {
       const results = [];
@@ -315,7 +314,7 @@ export const REPAIRS = {
             );
             return !entry || (Array.isArray(entry.extensions) && entry.extensions.length === 0);
           }),
-          hint: `AFT and pi-ssh must be pinned to { source, extensions: [] } in ${settingsPath}, otherwise both register read/write/edit/bash. Run pitaya update.`
+          hint: `pi-ssh must be pinned to { source, extensions: [] } in ${settingsPath}, otherwise it also loads in local sessions. Run pitaya update.`
         },
         {
           name: 'Pi tool backend shim',

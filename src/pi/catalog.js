@@ -38,10 +38,10 @@ export const PI_PLUGIN_CATALOG = [
   {
     id: 'magic-context',
     name: '@cortexkit/pi-magic-context',
-    spec: 'npm:@cortexkit/pi-magic-context@0.49.153',
+    spec: 'npm:@cortexkit/pi-magic-context@0.49.162',
     label: '@cortexkit/pi-magic-context (语义上下文检索)',
     description: '本地 embedding 检索上下文；Intel Mac 走上游自带的 onnxruntime-web WASM 回退。',
-    setup: 'npm:@cortexkit/magic-context@0.49.153',
+    setup: 'npm:@cortexkit/magic-context@0.49.162',
     default: true,
     repairs: ['retired-onnx-override', 'magic-context-setup']
   },

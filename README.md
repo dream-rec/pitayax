@@ -97,6 +97,7 @@ npx pitayax init --skip-pi-plugins
 | `extensions/context-backend.ts` | magic-context / billion-context 按启动参数二选一 |
 | `extensions/context-line.ts` | footer 上下文行：后端、盲文点阵进度条（15 格、冷色渐变、3s 流光）、当前/窗口与缓存命中率 |
 | `extensions/tps.ts` | 按 DSH 口径（Σ usage.output ÷ Σ 解码耗时）把任务级 tok/s 送进 footer 事件槽 |
+| `extensions/usage-guard.ts` | 发请求前清零超过模型窗口的虚高 usage，避免 max_output_tokens 被夹到 16 |
 | `extensions/pi-footer.json` | 状态栏三行布局 |
 | `extensions/pi-tool-display/config.json` | 工具显示配置 |
 | `npm/` | 插件按精确版本安装 |
@@ -117,6 +118,7 @@ npx pitayax init --skip-pi-plugins
 | `ponytail-status` | 把 ponytail 的 emoji + 大写状态改成 Nerd Font 图标 + 小写，full 级别用行首 logo |
 | `footer-tps` | tok/s 接入 footer 事件槽：任务内按 DSH decode 口径累计，响应结束时更新 |
 | `footer-ctx-line` | 安装上下文行扩展：显示后端、冷色渐变动阵上下文进度与缓存命中率（命中率按 cacheRead/(input+cacheRead+cacheWrite)） |
+| `usage-guard` | 网关把 base64 图片按文本计入 usage 时会超过模型窗口，pi-ai 据此把 max_output_tokens 夹到 16；发请求前清零这种虚高 usage |
 | `provider-manager-single-entry` | 6 个子模块改由 `providers.ts` 单入口加载 |
 | `tool-backend` | pi-ssh 仅在 `--ssh` 时由 shim 单点加载；SSH 会话禁用本机 ls/find/grep，保留远端 read/write/edit/bash |
 | `context-backend` | magic-context 与 billion-context 都压缩上下文，按 `--ssh` 只加载一个 |

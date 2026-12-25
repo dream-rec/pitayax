@@ -650,6 +650,25 @@ export const REPAIRS = {
     }
   },
 
+  // 网关把 base64 图片按文本计入 usage 时会超过模型窗口，pi-ai 据此把
+  // max_output_tokens 夹到最小值 16，回复永久截断。发请求前清零这种虚高 usage。
+  'usage-guard': {
+    label: '超窗口 usage 兜底',
+    phase: 'files',
+    async apply({ agentDir, packageRoot }) {
+      const target = path.join(piExtensionsDir(agentDir), 'usage-guard.ts');
+      return writeIfChanged(target, await readTemplate(packageRoot, 'usage-guard.ts'));
+    },
+    async check({ agentDir, packageRoot }) {
+      const target = path.join(piExtensionsDir(agentDir), 'usage-guard.ts');
+      return {
+        name: 'Pi context usage guard extension',
+        ok: (await readTextIfExists(target))?.trimEnd() === (await readTemplate(packageRoot, 'usage-guard.ts')).trimEnd(),
+        hint: `Missing or modified ${target}. Run pitaya update.`
+      };
+    }
+  },
+
   // magic-context 0.42 起不再依赖 @huggingface/transformers，改用 onnxruntime-web，并在
   // darwin/x64 上回退到它的 WASM 实现（1.22+ 的 onnxruntime-node 确实不发布 darwin/x64）。
   // 旧安装器写下的 overrides 键因此成了死配置：留着不生效，但上游哪天重新引入 transformers，

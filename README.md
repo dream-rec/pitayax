@@ -80,6 +80,7 @@ npx pitayax init --skip-pi-plugins
 | `pi-plugin-manager` | `/plugins` 插件管理面板 |
 | `pi-web-access` | 联网检索与网页正文提取 |
 | `pi-paster` | 粘贴图片路径转成图片附件 |
+| `pi-next-prompt` | 回复后用灰字提示下一句，Tab 或 → 采纳 |
 | `@dietrichgebert/ponytail` | 最小改动模式，自带 ponytail 系列 skill |
 
 ---

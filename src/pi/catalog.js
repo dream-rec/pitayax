@@ -88,6 +88,14 @@ export const PI_PLUGIN_CATALOG = [
     default: true
   },
   {
+    id: 'next-prompt',
+    name: 'pi-next-prompt',
+    spec: 'npm:pi-next-prompt@0.1.7',
+    label: 'pi-next-prompt (下一句建议)',
+    description: '每轮回复后在空输入框里灰字提示下一句，Tab 或 → 采纳。',
+    default: true
+  },
+  {
     id: 'ponytail',
     name: '@dietrichgebert/ponytail',
     spec: 'npm:@dietrichgebert/ponytail@5.4.0',
